@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f7f5ef" />
     <title>Page not found — DishSpark</title>
+    <meta name="robots" content="noindex" />
+    <meta name="description" content="The page you’re looking for doesn’t exist or has moved. Head back to DishSpark." />
     <link rel="icon" type="image/png" href="/dish-spark-support/favicon.png" />
     <style>
       * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -43,7 +45,7 @@
         font-size: 12px;
         font-weight: 800;
         letter-spacing: 0.18em;
-        color: #8a7f74;
+        color: #72675c;
       }
       h1 {
         margin-top: 10px;
@@ -90,14 +92,37 @@
   <body>
     <main class="card">
       <img class="icon" src="/dish-spark-support/media/icon-light-256.png" alt="DishSpark" />
-      <div class="code">404 · PAGE NOT FOUND</div>
-      <h1>This dish isn’t on the menu.</h1>
-      <p>The page you’re looking for doesn’t exist or has moved. Let’s get you back to something tasty.</p>
+      <div class="code" data-i18n="code">404 · PAGE NOT FOUND</div>
+      <h1 data-i18n="title">This dish isn’t on the menu.</h1>
+      <p data-i18n="desc">The page you’re looking for doesn’t exist or has moved. Let’s get you back to something tasty.</p>
       <div class="actions">
-        <a class="btn primary" href="/dish-spark-support/">Back to home</a>
-        <a class="btn" href="/dish-spark-support/support/">Support</a>
-        <a class="btn" href="/dish-spark-support/privacy/">Privacy</a>
+        <a class="btn primary" data-i18n="home" href="/dish-spark-support/">Back to home</a>
+        <a class="btn" data-i18n="support" href="/dish-spark-support/support/">Support</a>
+        <a class="btn" data-i18n="privacy" href="/dish-spark-support/privacy/">Privacy</a>
       </div>
     </main>
+    <script>
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem('ds-lang'); } catch (e) {}
+        var lang = saved || ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
+        if (lang === 'zh') {
+          document.documentElement.lang = 'zh-CN';
+          document.title = '页面不存在 — DishSpark';
+          var map = {
+            code: '404 · 页面未找到',
+            title: '这道菜不在菜单上。',
+            desc: '你要找的页面不存在或已经移走了。我们带你回到有滋味的地方。',
+            home: '返回首页',
+            support: '帮助支持',
+            privacy: '隐私政策'
+          };
+          document.querySelectorAll('[data-i18n]').forEach(function (el) {
+            var key = el.getAttribute('data-i18n');
+            if (map[key]) el.textContent = map[key];
+          });
+        }
+      })();
+    </script>
   </body>
 </html>
