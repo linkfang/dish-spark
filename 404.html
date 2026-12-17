@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="only light" />
     <meta name="theme-color" content="#f7f5ef" />
     <title>Page not found — DishSpark</title>
     <meta name="robots" content="noindex" />
@@ -11,6 +12,7 @@
     <style>
       * { box-sizing: border-box; margin: 0; padding: 0; }
       body {
+        color-scheme: only light;
         min-height: 100vh;
         display: flex;
         align-items: center;
@@ -30,9 +32,9 @@
         padding: 44px 32px 38px;
         border-radius: 34px;
         background: rgba(255, 255, 255, 0.82);
-        border: 1.5px solid rgba(255, 255, 255, 0.96);
         box-shadow: 0 50px 100px -44px rgba(120, 82, 34, 0.48), 0 18px 40px -18px rgba(120, 82, 34, 0.2);
-        backdrop-filter: blur(14px);
+        backdrop-filter: blur(16px) saturate(1.2);
+        -webkit-backdrop-filter: blur(16px) saturate(1.2);
       }
       .icon {
         width: 88px;
