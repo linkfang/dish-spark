@@ -98,19 +98,32 @@
       <h1 data-i18n="title">This dish isn’t on the menu.</h1>
       <p data-i18n="desc">The page you’re looking for doesn’t exist or has moved. Let’s get you back to something tasty.</p>
       <div class="actions">
-        <a class="btn primary" data-i18n="home" href="/dish-spark-support/">Back to home</a>
-        <a class="btn" data-i18n="support" href="/dish-spark-support/support/">Support</a>
-        <a class="btn" data-i18n="privacy" href="/dish-spark-support/privacy/">Privacy</a>
+        <a class="btn primary" data-page="home" data-i18n="home" href="/dish-spark-support/">Back to home</a>
+        <a class="btn" data-page="support" data-i18n="support" href="/dish-spark-support/support/">Support</a>
+        <a class="btn" data-page="privacy" data-i18n="privacy" href="/dish-spark-support/privacy/">Privacy</a>
       </div>
     </main>
     <script>
       (function () {
-        var saved = null;
-        try { saved = localStorage.getItem('ds-lang'); } catch (e) {}
-        var lang = saved || ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
+        var q = '';
+        try { q = (new URLSearchParams(location.search).get('lang') || '').toLowerCase(); } catch (e) {}
+        var lang = null;
+        if (q.indexOf('zh') === 0) lang = 'zh';
+        else if (q.indexOf('en') === 0) lang = 'en';
+        if (!lang) {
+          var saved = null;
+          try { saved = localStorage.getItem('ds-lang'); } catch (e) {}
+          lang = saved === 'zh' || saved === 'en'
+            ? saved
+            : ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
+        }
+        document.querySelectorAll('[data-page]').forEach(function (a) {
+          var base = a.getAttribute('href');
+          a.setAttribute('href', base + '?lang=' + lang);
+        });
         if (lang === 'zh') {
           document.documentElement.lang = 'zh-CN';
-          document.title = '页面不存在 — DishSpark';
+          document.title = '页面不存在 — 食遇';
           var map = {
             code: '404 · 页面未找到',
             title: '这道菜不在菜单上。',
