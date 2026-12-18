@@ -6,9 +6,9 @@ It is published with GitHub Pages and serves three surfaces for the App Store li
 
 | Purpose | URL |
 | --- | --- |
-| Marketing URL (home) | https://linkfang.github.io/dish-spark-support/ |
-| Support URL | https://linkfang.github.io/dish-spark-support/support/ |
-| Privacy Policy URL | https://linkfang.github.io/dish-spark-support/privacy/ |
+| Marketing URL (home) | https://linkfang.github.io/dish-spark/ |
+| Support URL | https://linkfang.github.io/dish-spark/support/ |
+| Privacy Policy URL | https://linkfang.github.io/dish-spark/privacy/ |
 
 Support contact: **zero2anything@outlook.com**
 
@@ -52,11 +52,11 @@ scripts/prep_assets.py  One-off asset optimization script (source files live out
 ```bash
 npm install
 npm run dev        # local dev server
-npm run build      # production build → dist/ (base: /dish-spark-support/)
+npm run build      # production build → dist/ (base: /dish-spark/)
 npm run preview    # preview the production build
 ```
 
-The production `base` is `/dish-spark-support/` (GitHub Pages project site). To test the build at the domain root instead:
+The production `base` is `/dish-spark/` (GitHub Pages project site). To test the build at the domain root instead:
 
 ```powershell
 $env:BASE_PATH='/'; npm run build
@@ -64,7 +64,7 @@ $env:BASE_PATH='/'; npm run build
 
 ## Deployment
 
-`dist/` contains the full static site (including `.nojekyll`, `404.html`, `robots.txt` and `sitemap.xml`). Publish its contents to the `main` branch root of `linkfang/dish-spark-support`; GitHub Pages serves from `main` / `/`.
+`dist/` contains the full static site (including `.nojekyll`, `404.html`, `robots.txt` and `sitemap.xml`). Publish its contents to the `main` branch root of `linkfang/dish-spark`; GitHub Pages serves from `main` / `/`.
 
 ## Privacy notes
 

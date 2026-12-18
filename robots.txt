@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://linkfang.github.io/dish-spark-support/sitemap.xml
+Sitemap: https://linkfang.github.io/dish-spark/sitemap.xml
